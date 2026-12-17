@@ -1,0 +1,29 @@
+# Släpper en ny version av FROST på spelsidan (kopieras hit av tools/release/publish.sh).
+# Installationsfilen kommer i delar på den tillfälliga grenen "upload" (GitHub tar inte filer över 100 MB i git):
+# den sätts ihop, kontrolleras mot sin SHA-256, läggs upp som release vX.Y.Z och grenen tas bort igen.
+name: Släpp en version
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sätt ihop installationsfilen och släpp den
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="$(cat VERSION)"
+          f="FROST-Setup-$v.exe"
+          cat "$f".part-* > "$f"
+          echo "$(cat SHA256)  $f" | sha256sum -c -
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "v$v" "$f" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "v$v" "$f" --repo "$GITHUB_REPOSITORY" --target main --title "FROST $v" --notes-file NOTES.md --latest
+          fi
+          git push origin --delete upload
