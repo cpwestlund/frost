@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FROST – Vintern i Norrland</title>
+<meta name="description" content="En stad i Norrland, november. Strömmen har gått och vintern är på väg. Ett överlevnadsspel av Pappa Patrik och Walter Spelar. Gratis för Windows.">
+<meta property="og:title" content="FROST – Vintern i Norrland">
+<meta property="og:description" content="En stad i Norrland, november. Strömmen har gått och vintern är på väg.">
+<meta property="og:image" content="https://cpwestlund.github.io/frost/img/og.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker">Pappa Patrik &amp; Walter Spelar presenterar</p>
+    <h1 class="logo">FROST</h1>
+    <p class="sub">Vintern i Norrland</p>
+    <p class="pitch">En stad i Norrland, november. Strömmen har gått och vintern är på väg.<br>Håll värmen vid liv. Hitta det du behöver. Klara vintern.</p>
+    <div class="cta">
+      <a class="btn" id="dl" href="https://github.com/cpwestlund/frost/releases/latest">
+        <span class="btn-main">Ladda ned för Windows</span>
+        <span class="btn-sub" id="dl-sub">Gratis · Windows 10 och 11</span>
+      </a>
+      <p class="note">Tidig speltestversion. Spelet uppdaterar sig självt när det kommer en ny version.</p>
+    </div>
+  </div>
+  <a class="scroll" href="#om" aria-label="Läs mer">▾</a>
+</header>
+
+<main>
+  <section id="om" class="about">
+    <div class="wrap two">
+      <div>
+        <h2>Det tog bara en natt</h2>
+        <p>Natten mot den första november small det från bruket. Strömmen gick, telefonerna tystnade och de flesta flydde söderut. Du blev kvar.</p>
+        <p>Nu är det kallt i lägenheten och det blir kallare. Det finns fotogen i någon källare, mat i någon butik och ved i någon annans förråd. Ute i snön rör sig de Frusna, och runt bruket växer något som inte borde finnas.</p>
+        <p>Du är inte helt ensam. Rune, den gamle slöjdläraren i huset, vet hur man lagar saker och har sin egen vilja.</p>
+      </div>
+      <figure class="shot"><img src="img/grinden.webp" alt="Bruksvägen vid grinden i skymningen, Rune bredvid" loading="lazy" width="1280" height="720"></figure>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2>Vintern i korthet</h2>
+      <div class="grid">
+        <article class="card warm"><h3>Håll värmen vid liv</h3><p>Kaminer, fotogen, ved och filtar för fönstren. Varje grad räknas och varje ljus syns från gatan.</p></article>
+        <article class="card"><h3>Leta i stadens hus</h3><p>Lägenheter, källare och butiker längs Storgatan. Det som ligger kvar berättar vart folk tog vägen.</p></article>
+        <article class="card"><h3>Rune</h3><p>En kompanjon med egen vilja. Han följer med, ger råd, delar maten och säger nej ibland.</p></article>
+        <article class="card violet"><h3>Zonen</h3><p>Kring bruket är allt fel. Bär masken, håll sinnet samlat och tro inte på allt du ser.</p></article>
+        <article class="card"><h3>Bruket</h3><p>Maskinerna slutade aldrig arbeta. Truckarna kör sina slingor, svetsarna sveper och något pyser i kokerihallen.</p></article>
+        <article class="card"><h3>Två på samma nät</h3><p>Spela tillsammans över LAN, en som värd och en som går med.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap">
+      <h2>Bilder från spelet</h2>
+      <div class="shots">
+        <button class="thumb wide" data-full="img/vedgarden.webp"><img src="img/vedgarden.webp" alt="Vedgården vid bruket på natten, i zonen" loading="lazy"></button>
+        <button class="thumb" data-full="img/hemma.webp"><img src="img/hemma.webp" alt="Skymning utanför huset hemma" loading="lazy"></button>
+        <button class="thumb" data-full="img/gatan.webp"><img src="img/gatan.webp" alt="En gata i stan en snöig dag" loading="lazy"></button>
+        <button class="thumb" data-full="img/verkstaden.webp"><img src="img/verkstaden.webp" alt="Verkstaden på bruket med svetsrobotar" loading="lazy"></button>
+        <button class="thumb" data-full="img/zon.webp"><img src="img/zon.webp" alt="Timmerstaplar i zonen" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="install">
+    <div class="wrap two">
+      <div>
+        <h2>Så installerar du</h2>
+        <ol>
+          <li>Klicka på <strong>Ladda ned för Windows</strong> och öppna filen.</li>
+          <li>Windows kan varna eftersom spelet inte är signerat. Klicka på <strong>Mer information</strong> och sedan <strong>Kör ändå</strong>.</li>
+          <li>Installationen frågar inte efter administratör. FROST hamnar på skrivbordet och i Start-menyn.</li>
+        </ol>
+        <p>När en ny version finns syns <strong>Uppdatera</strong> först i startmenyn. Ett tryck räcker: spelet laddar ned, installerar och startar om. Dina sparade spel ligger kvar.</p>
+      </div>
+      <div class="specs">
+        <h3>Systemkrav</h3>
+        <dl>
+          <dt>System</dt><dd>Windows 10 eller 11, 64-bitars</dd>
+          <dt>Utrymme</dt><dd>Cirka 400 MB</dd>
+          <dt>Grafik</dt><dd>Det mesta som klarar WebGL</dd>
+          <dt>Styrning</dt><dd>Tangentbord och mus, eller handkontroll</dd>
+          <dt>Språk</dt><dd>Svenska och engelska</dd>
+        </dl>
+        <p class="version" id="ver"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="credits">
+    <div class="wrap">
+      <h2>Vem gjorde vad</h2>
+      <div class="who">
+        <div><span>Idén, världen och alla beslut</span><strong>Patrik och Walter</strong></div>
+        <div><span>Koden, texterna, ljuden och pixlarna</span><strong>en AI som fick höra ”nej, mer kallt” väldigt många gånger</strong></div>
+        <div><span>Musiken</span><strong>Patrik, med Suno</strong></div>
+        <div><span>Inredningen</span><strong><a href="https://limezu.itch.io" rel="noopener">LimeZu</a></strong></div>
+        <div><span>Kartan</span><strong>© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bidragsgivare</a></strong></div>
+        <div><span>Ljud och typsnitt</span><strong>CC0-material från Kenney och OpenGameArt</strong></div>
+      </div>
+      <p class="last">Varje beslut fattat av människor.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/icon.png" alt="" width="40" height="40">
+  <p>© 2026 Pappa Patrik &amp; Walter Spelar · Staden i spelet är påhittad · Klä dig varmt.</p>
+</footer>
+
+<div class="lightbox" id="lb" hidden><img alt=""><button aria-label="Stäng">×</button></div>
+<script src="site.js"></script>
+</body>
+</html>
