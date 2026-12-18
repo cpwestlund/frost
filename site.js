@@ -3,17 +3,40 @@
 (() => {
   const REPO = 'cpwestlund/frost';
 
-  // the newest release: its installer, version and size on every download button
+  // which computer this is: a Mac gets the Mac download first and the Mac steps
+  const mac = /Mac/.test(navigator.platform || '') || /Mac OS X/.test(navigator.userAgent);
+  const tabs = document.querySelectorAll('.how-tabs button');
+  const showHow = (os) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.os === os)));
+    document.querySelectorAll('.how .steps').forEach((o) => { o.hidden = o.dataset.os !== os; });
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => showHow(b.dataset.os)));
+  if (mac) showHow('mac');
+
+  // the newest release: its files, version and size on every download button
   fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
     .then((r) => (r.ok ? r.json() : null))
     .then((rel) => {
       if (!rel) return;
-      const exe = (rel.assets || []).find((a) => /^FROST-Setup-.*\.exe$/.test(a.name));
+      const assets = rel.assets || [];
+      const exe = assets.find((a) => /^FROST-Setup-.*\.exe$/.test(a.name));
+      const arm = assets.find((a) => /-mac-arm64\.zip$/.test(a.name));
+      const intel = assets.find((a) => /-mac-x64\.zip$/.test(a.name));
       if (!exe) return;
       const v = String(rel.tag_name).replace(/^v/, '');
-      const mb = Math.round(exe.size / 1048576);
-      document.querySelectorAll('.dl').forEach((a) => { a.href = exe.browser_download_url; });
-      document.querySelectorAll('.dl-sub').forEach((s) => { s.textContent = `Windows · version ${v} · ${mb} MB`; });
+      const mb = (a) => `${Math.round(a.size / 1048576)} MB`;
+      const set = (sel, a, sub) => document.querySelectorAll(sel).forEach((el) => {
+        el.href = a.browser_download_url;
+        const s = el.querySelector('.dl-sub');
+        if (s && sub) s.textContent = sub;
+      });
+      set('.dl-win', exe, `Version ${v} · ${mb(exe)}`);
+      if (arm) set('.dl-mac', arm, `Apple-chip · version ${v} · ${mb(arm)}`);
+      if (intel) set('.dl-intel', intel);
+      // the big button at the top: this computer's
+      const top = mac && arm ? arm : exe;
+      set('.dl-auto', top, `${top === arm ? 'Mac' : 'Windows'} · version ${v} · ${mb(top)}`);
+      if (!arm) document.querySelectorAll('.dl-mac, .dl-intel').forEach((el) => { el.removeAttribute('href'); el.classList.add('off'); });
       const d = new Date(rel.published_at);
       document.getElementById('ver').textContent = `Tidig speltestversion. Senaste: ${v}, ${d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
     })

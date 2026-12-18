@@ -1,6 +1,7 @@
 # Släpper en ny version av FROST på spelsidan (kopieras hit av tools/release/publish.sh).
-# Installationsfilen kommer i delar på den tillfälliga grenen "upload" (GitHub tar inte filer över 100 MB i git):
-# den sätts ihop, kontrolleras mot sin SHA-256, läggs upp som release vX.Y.Z och grenen tas bort igen.
+# Filerna (Windows-installationen och Mac-zipparna) kommer i delar på den tillfälliga grenen "upload" (GitHub tar
+# inte filer över 100 MB i git): de sätts ihop, kontrolleras mot SHA256SUMS, läggs upp som release vX.Y.Z och
+# grenen tas bort igen.
 name: Släpp en version
 on:
   push:
@@ -12,18 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sätt ihop installationsfilen och släpp den
+      - name: Sätt ihop filerna och släpp dem
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           v="$(cat VERSION)"
-          f="FROST-Setup-$v.exe"
-          cat "$f".part-* > "$f"
-          echo "$(cat SHA256)  $f" | sha256sum -c -
+          files=()
+          while read -r _ f; do
+            cat "$f".part-* > "$f"
+            files+=("$f")
+          done < SHA256SUMS
+          sha256sum -c SHA256SUMS
           if gh release view "v$v" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "v$v" "$f" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "v$v" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "v$v" "$f" --repo "$GITHUB_REPOSITORY" --target main --title "FROST $v" --notes-file NOTES.md --latest
+            gh release create "v$v" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target main --title "FROST $v" --notes-file NOTES.md --latest
           fi
           git push origin --delete upload

@@ -40,12 +40,13 @@
     <p class="tagline">Vintern i Norrland</p>
     <p class="pitch">En stad i Norrland, november. Strömmen har gått, de flesta har flytt söderut och vintern har bara börjat. Håll värmen vid liv. Hitta det du behöver. Klara vintern.</p>
     <div class="cta">
-      <a class="btn dl" href="https://github.com/cpwestlund/frost/releases/latest">
+      <a class="btn dl dl-auto" href="https://github.com/cpwestlund/frost/releases/latest">
         <span class="btn-main">Ladda ned gratis</span>
-        <span class="btn-sub dl-sub">För Windows 10 och 11</span>
+        <span class="btn-sub dl-sub">För Windows och Mac</span>
       </a>
       <a class="ghost" href="#bilder">Se bilder ↓</a>
     </div>
+    <p class="cta-alt">Finns för Windows och Mac. <a href="#ladda">Alla nedladdningar</a></p>
     <ul class="facts">
       <li>Överlevnad i pixelgrafik</li>
       <li>En spelare eller två över LAN</li>
@@ -167,21 +168,39 @@
       <div class="get-box">
         <div class="get-main">
           <img class="get-logo" src="img/logo.png" alt="FROST" width="112" height="39">
-          <p class="get-pitch">Gratis att ladda ned och spela. Spelet uppdaterar sig självt när det kommer en ny version, och dina sparade spel ligger kvar.</p>
-          <a class="btn dl" href="https://github.com/cpwestlund/frost/releases/latest">
-            <span class="btn-main">Ladda ned för Windows</span>
-            <span class="btn-sub dl-sub">Windows 10 och 11</span>
-          </a>
+          <p class="get-pitch">Gratis att ladda ned och spela, på Windows och Mac. Dina sparade spel ligger kvar när du byter till en ny version.</p>
+          <div class="dl-pair">
+            <a class="btn dl dl-win" href="https://github.com/cpwestlund/frost/releases/latest" data-os="win">
+              <span class="btn-main">Windows</span>
+              <span class="btn-sub dl-sub">Windows 10 och 11</span>
+            </a>
+            <a class="btn btn-cold dl dl-mac" href="https://github.com/cpwestlund/frost/releases/latest" data-os="mac">
+              <span class="btn-main">Mac</span>
+              <span class="btn-sub dl-sub">Apple-chip (M1 och nyare)</span>
+            </a>
+          </div>
+          <p class="ver"><a class="dl-intel" href="https://github.com/cpwestlund/frost/releases/latest">Mac med Intel-processor? Ladda ned här.</a></p>
           <p class="ver" id="ver">Tidig speltestversion.</p>
         </div>
-        <ol class="steps">
-          <li><span class="n">1</span><div><strong>Ladda ned och öppna filen.</strong> Installationen frågar inte efter administratör.</div></li>
-          <li><span class="n">2</span><div><strong>Windows kan varna</strong> eftersom spelet inte är signerat. Klicka på <em>Mer information</em> och sedan <em>Kör ändå</em>.</div></li>
-          <li><span class="n">3</span><div><strong>Klart.</strong> FROST ligger på skrivbordet och i Start-menyn. Står det <em>Uppdatera</em> först i spelets meny finns en ny version.</div></li>
-        </ol>
+        <div class="how">
+          <div class="how-tabs" role="tablist">
+            <button role="tab" data-os="win" aria-selected="true">Windows</button>
+            <button role="tab" data-os="mac" aria-selected="false">Mac</button>
+          </div>
+          <ol class="steps" data-os="win">
+            <li><span class="n">1</span><div><strong>Ladda ned och öppna filen.</strong> Installationen frågar inte efter administratör.</div></li>
+            <li><span class="n">2</span><div><strong>Windows kan varna</strong> eftersom spelet inte är signerat. Klicka på <em>Mer information</em> och sedan <em>Kör ändå</em>.</div></li>
+            <li><span class="n">3</span><div><strong>Klart.</strong> FROST ligger på skrivbordet och i Start-menyn. Står det <em>Uppdatera</em> först i spelets meny finns en ny version.</div></li>
+          </ol>
+          <ol class="steps" data-os="mac" hidden>
+            <li><span class="n">1</span><div><strong>Ladda ned och öppna zip-filen.</strong> Dra FROST till mappen <em>Program</em>.</div></li>
+            <li><span class="n">2</span><div><strong>Första gången säger macOS</strong> att FROST inte kan kontrolleras, eftersom spelet inte är signerat hos Apple. Klicka på <em>Klar</em>, öppna <em>Systeminställningar → Integritet och säkerhet</em> och klicka på <em>Öppna ändå</em>.</div></li>
+            <li><span class="n">3</span><div><strong>Klart.</strong> När det finns en ny version säger spelet till och öppnar den här sidan. Ladda ned den nya och byt ut den gamla. Dina sparade spel ligger kvar.</div></li>
+          </ol>
+        </div>
       </div>
       <dl class="specs">
-        <div><dt>System</dt><dd>Windows 10 eller 11, 64-bitars</dd></div>
+        <div><dt>System</dt><dd>Windows 10 eller 11, 64-bitars. macOS 13 eller senare.</dd></div>
         <div><dt>Utrymme</dt><dd>Cirka 400 MB</dd></div>
         <div><dt>Grafik</dt><dd>Det mesta som klarar WebGL</dd></div>
         <div><dt>Styrning</dt><dd>Tangentbord och mus, eller handkontroll</dd></div>
