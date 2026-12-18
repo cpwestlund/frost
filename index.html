@@ -4,109 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FROST – Vintern i Norrland</title>
-<meta name="description" content="En stad i Norrland, november. Strömmen har gått och vintern är på väg. Ett överlevnadsspel av Pappa Patrik och Walter Spelar. Gratis för Windows.">
+<meta name="description" content="En stad i Norrland, november. Strömmen har gått och vintern är på väg. Ett överlevnadsspel i pixelgrafik av Pappa Patrik och Walter Spelar. Gratis för Windows.">
+<meta name="theme-color" content="#070a10">
+<meta property="og:type" content="website">
 <meta property="og:title" content="FROST – Vintern i Norrland">
-<meta property="og:description" content="En stad i Norrland, november. Strömmen har gått och vintern är på väg.">
+<meta property="og:description" content="En stad i Norrland, november. Strömmen har gått och vintern är på väg. Gratis för Windows.">
 <meta property="og:image" content="https://cpwestlund.github.io/frost/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/tinyrpg-fine-fantasy.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<header class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+<nav class="bar" id="bar">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="24" height="24"><span>FROST</span></a>
+  <div class="links">
+    <a href="#spelet">Spelet</a>
+    <a href="#bilder">Bilder</a>
+    <a href="#ladda">Installera</a>
+  </div>
+  <a class="btn btn-small" href="#ladda">Ladda ned</a>
+</nav>
+
+<header class="hero" id="top">
+  <video class="hero-film" autoplay muted loop playsinline preload="auto" poster="img/hero.webp" aria-hidden="true">
+    <source src="img/hero.webm" type="video/webm">
+    <source src="img/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in">
     <p class="kicker">Pappa Patrik &amp; Walter Spelar presenterar</p>
-    <h1 class="logo">FROST</h1>
-    <p class="sub">Vintern i Norrland</p>
-    <p class="pitch">En stad i Norrland, november. Strömmen har gått och vintern är på väg.<br>Håll värmen vid liv. Hitta det du behöver. Klara vintern.</p>
+    <h1 class="logo"><img src="img/logo.png" alt="FROST" width="112" height="39"></h1>
+    <p class="tagline">Vintern i Norrland</p>
+    <p class="pitch">En stad i Norrland, november. Strömmen har gått, de flesta har flytt söderut och vintern har bara börjat. Håll värmen vid liv. Hitta det du behöver. Klara vintern.</p>
     <div class="cta">
-      <a class="btn" id="dl" href="https://github.com/cpwestlund/frost/releases/latest">
-        <span class="btn-main">Ladda ned för Windows</span>
-        <span class="btn-sub" id="dl-sub">Gratis · Windows 10 och 11</span>
+      <a class="btn dl" href="https://github.com/cpwestlund/frost/releases/latest">
+        <span class="btn-main">Ladda ned gratis</span>
+        <span class="btn-sub dl-sub">För Windows 10 och 11</span>
       </a>
-      <p class="note">Tidig speltestversion. Spelet uppdaterar sig självt när det kommer en ny version.</p>
+      <a class="ghost" href="#bilder">Se bilder ↓</a>
     </div>
+    <ul class="facts">
+      <li>Överlevnad i pixelgrafik</li>
+      <li>En spelare eller två över LAN</li>
+      <li>Svenska och engelska</li>
+    </ul>
   </div>
-  <a class="scroll" href="#om" aria-label="Läs mer">▾</a>
 </header>
 
 <main>
-  <section id="om" class="about">
-    <div class="wrap two">
-      <div>
-        <h2>Det tog bara en natt</h2>
-        <p>Natten mot den första november small det från bruket. Strömmen gick, telefonerna tystnade och de flesta flydde söderut. Du blev kvar.</p>
-        <p>Nu är det kallt i lägenheten och det blir kallare. Det finns fotogen i någon källare, mat i någon butik och ved i någon annans förråd. Ute i snön rör sig de Frusna, och runt bruket växer något som inte borde finnas.</p>
-        <p>Du är inte helt ensam. Rune, den gamle slöjdläraren i huset, vet hur man lagar saker och har sin egen vilja.</p>
+  <section class="story" id="spelet">
+    <div class="wrap story-in">
+      <div class="story-text">
+        <p class="label">Natten mot den första november</p>
+        <h2 class="big">Det small från bruket. Sedan blev det tyst.</h2>
+        <p class="lead">Strömmen gick, telefonerna tystnade och de flesta flydde söderut. Du blev kvar.</p>
+        <p>Nu är det kallt i lägenheten och det blir kallare för varje natt. Det finns fotogen i någon källare, mat i någon butik och ved i någon annans förråd. Ute i snön rör sig de Frusna, och runt bruket växer något som inte borde finnas.</p>
       </div>
-      <figure class="shot"><img src="img/grinden.webp" alt="Bruksvägen vid grinden i skymningen, Rune bredvid" loading="lazy" width="1280" height="720"></figure>
+      <figure class="frame story-pic">
+        <img src="img/gata-skymning.webp" alt="En gata i skymningen. Spelaren och Rune i snön utanför huset" width="640" height="360" loading="lazy">
+      </figure>
     </div>
   </section>
 
-  <section class="features">
-    <div class="wrap">
-      <h2>Vintern i korthet</h2>
-      <div class="grid">
-        <article class="card warm"><h3>Håll värmen vid liv</h3><p>Kaminer, fotogen, ved och filtar för fönstren. Varje grad räknas och varje ljus syns från gatan.</p></article>
-        <article class="card"><h3>Leta i stadens hus</h3><p>Lägenheter, källare och butiker längs Storgatan. Det som ligger kvar berättar vart folk tog vägen.</p></article>
-        <article class="card"><h3>Rune</h3><p>En kompanjon med egen vilja. Han följer med, ger råd, delar maten och säger nej ibland.</p></article>
-        <article class="card violet"><h3>Zonen</h3><p>Kring bruket är allt fel. Bär masken, håll sinnet samlat och tro inte på allt du ser.</p></article>
-        <article class="card"><h3>Bruket</h3><p>Maskinerna slutade aldrig arbeta. Truckarna kör sina slingor, svetsarna sveper och något pyser i kokerihallen.</p></article>
-        <article class="card"><h3>Två på samma nät</h3><p>Spela tillsammans över LAN, en som värd och en som går med.</p></article>
+  <section class="chapter warm">
+    <div class="wrap chapter-in">
+      <figure class="frame pic x4">
+        <img src="img/varme.webp" alt="Vardagsrummet på kvällen. En fotogenkamin lyser och Rune står vid bokhyllan" width="130" height="125" loading="lazy">
+      </figure>
+      <div class="chapter-text">
+        <p class="num"><span>01</span> Värmen</p>
+        <h2>Håll värmen vid liv</h2>
+        <p>Kaminer, fotogen, ved och filtar för fönstren. Varje grad räknas, och varje ljus du tänder syns från gatan. Värmen håller dig vid liv, men den lockar också till sig det som är ute i mörkret.</p>
+        <ul class="ticks">
+          <li>Kaminer, sparlåga och plåtkaminer av tomma dunkar</li>
+          <li>Mörklägg fönster och spika igen dörrar</li>
+          <li>Ge folk i huset ett hem och ett jobb</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="gallery">
+  <section class="chapter cold flip">
+    <div class="wrap chapter-in">
+      <figure class="frame pic wide">
+        <img src="img/gata-dag.webp" alt="Storgatan en snöig förmiddag. Butiker och flerfamiljshus" width="640" height="360" loading="lazy">
+      </figure>
+      <div class="chapter-text">
+        <p class="num"><span>02</span> Staden</p>
+        <h2>Leta i stadens hus</h2>
+        <p>Lägenheter, källare, butiker och gallerian längs Storgatan. Allt ligger kvar där folk lämnade det, och det som ligger kvar berättar vart de tog vägen. Dra hem det du hittar på sparken innan mörkret kommer.</p>
+        <ul class="ticks">
+          <li>En hel stad byggd ur riktiga kartdata</li>
+          <li>Väder som kan döda: snöstorm, köldknäppar, tö</li>
+          <li>Dag och natt, en vinter lång</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter rune">
+    <div class="wrap chapter-in">
+      <figure class="frame pic x3">
+        <img src="img/koket.webp" alt="Köket med fotogenkaminen. Rune står bredvid spelaren" width="152" height="140" loading="lazy">
+      </figure>
+      <div class="chapter-text">
+        <p class="num"><span>03</span> Rune</p>
+        <h2>Du är inte helt ensam</h2>
+        <p>Rune, den gamle slöjdläraren i huset, vet hur man lagar saker. Han följer med, ger råd, delar maten och tröstar. Han har också sin egen vilja och säger nej ibland.</p>
+        <blockquote class="talk"><span class="who">Rune Lundmark</span>Vi får hålla ihop, du och jag.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter violet flip">
+    <div class="wrap chapter-in">
+      <figure class="frame pic wide">
+        <img src="img/zon.webp" alt="Zonen på natten: violetta sprickor i snön, övergivna bilar och frostträd" width="640" height="360" loading="lazy">
+      </figure>
+      <div class="chapter-text">
+        <p class="num"><span>04</span> Zonen</p>
+        <h2>Något växer under snön</h2>
+        <p>Kring bruket är allt fel. Sprickorna i marken lyser, skuggor rör sig där ingen står och zonen kryper närmare för varje dag. Bär masken, håll sinnet samlat och tro inte på allt du ser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter mill">
     <div class="wrap">
-      <h2>Bilder från spelet</h2>
+      <div class="mill-head">
+        <p class="num"><span>05</span> Bruket</p>
+        <h2>Maskinerna slutade aldrig arbeta</h2>
+        <p>Timmertruckarna kör sina slingor, svetsrobotarna sveper i taket och skyddsdräkterna står kvar vid kokarna. Högst upp på kokare 4 pyser ångan fortfarande. Någon måste vrida igen ventilen.</p>
+      </div>
+      <div class="mill-pics">
+        <figure class="frame pic x2"><img src="img/verkstaden.webp" alt="Verkstaden på bruket: svetsrobotar på räls i taket" width="424" height="262" loading="lazy"></figure>
+        <figure class="frame pic x2 tall"><img src="img/ventilen.webp" alt="Ventilen högst upp på kokare 4, med ångan och två skyddsdräkter" width="210" height="220" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="bilder">
+    <div class="wrap">
+      <p class="label">Bilder från spelet</p>
+      <h2>Så ser vintern ut</h2>
       <div class="shots">
-        <button class="thumb wide" data-full="img/vedgarden.webp"><img src="img/vedgarden.webp" alt="Vedgården vid bruket på natten, i zonen" loading="lazy"></button>
-        <button class="thumb" data-full="img/hemma.webp"><img src="img/hemma.webp" alt="Skymning utanför huset hemma" loading="lazy"></button>
-        <button class="thumb" data-full="img/gatan.webp"><img src="img/gatan.webp" alt="En gata i stan en snöig dag" loading="lazy"></button>
-        <button class="thumb" data-full="img/verkstaden.webp"><img src="img/verkstaden.webp" alt="Verkstaden på bruket med svetsrobotar" loading="lazy"></button>
-        <button class="thumb" data-full="img/zon.webp"><img src="img/zon.webp" alt="Timmerstaplar i zonen" loading="lazy"></button>
+        <button class="thumb w2" data-full="img/zon.webp"><img src="img/zon.webp" alt="Zonen på natten" loading="lazy" width="640" height="360"></button>
+        <button class="thumb" data-full="img/varme.webp"><img src="img/varme.webp" alt="Vardagsrummet med kaminen" loading="lazy" width="130" height="125"></button>
+        <button class="thumb" data-full="img/kokaren.webp"><img src="img/kokaren.webp" alt="Kokerihallen på bruket" loading="lazy" width="450" height="352"></button>
+        <button class="thumb" data-full="img/gata-dag.webp"><img src="img/gata-dag.webp" alt="Storgatan en snöig dag" loading="lazy" width="640" height="360"></button>
+        <button class="thumb" data-full="img/ventilen.webp"><img src="img/ventilen.webp" alt="Ventilen på kokare 4" loading="lazy" width="210" height="220"></button>
+        <button class="thumb w2" data-full="img/verkstaden.webp"><img src="img/verkstaden.webp" alt="Verkstaden med svetsrobotarna" loading="lazy" width="424" height="262"></button>
+        <button class="thumb w2" data-full="img/gata-skymning.webp"><img src="img/gata-skymning.webp" alt="Skymning utanför huset" loading="lazy" width="640" height="360"></button>
       </div>
     </div>
   </section>
 
-  <section class="install">
-    <div class="wrap two">
-      <div>
-        <h2>Så installerar du</h2>
-        <ol>
-          <li>Klicka på <strong>Ladda ned för Windows</strong> och öppna filen.</li>
-          <li>Windows kan varna eftersom spelet inte är signerat. Klicka på <strong>Mer information</strong> och sedan <strong>Kör ändå</strong>.</li>
-          <li>Installationen frågar inte efter administratör. FROST hamnar på skrivbordet och i Start-menyn.</li>
+  <section class="get" id="ladda">
+    <div class="wrap">
+      <div class="get-box">
+        <div class="get-main">
+          <img class="get-logo" src="img/logo.png" alt="FROST" width="112" height="39">
+          <p class="get-pitch">Gratis att ladda ned och spela. Spelet uppdaterar sig självt när det kommer en ny version, och dina sparade spel ligger kvar.</p>
+          <a class="btn dl" href="https://github.com/cpwestlund/frost/releases/latest">
+            <span class="btn-main">Ladda ned för Windows</span>
+            <span class="btn-sub dl-sub">Windows 10 och 11</span>
+          </a>
+          <p class="ver" id="ver">Tidig speltestversion.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="n">1</span><div><strong>Ladda ned och öppna filen.</strong> Installationen frågar inte efter administratör.</div></li>
+          <li><span class="n">2</span><div><strong>Windows kan varna</strong> eftersom spelet inte är signerat. Klicka på <em>Mer information</em> och sedan <em>Kör ändå</em>.</div></li>
+          <li><span class="n">3</span><div><strong>Klart.</strong> FROST ligger på skrivbordet och i Start-menyn. Står det <em>Uppdatera</em> först i spelets meny finns en ny version.</div></li>
         </ol>
-        <p>När en ny version finns syns <strong>Uppdatera</strong> först i startmenyn. Ett tryck räcker: spelet laddar ned, installerar och startar om. Dina sparade spel ligger kvar.</p>
       </div>
-      <div class="specs">
-        <h3>Systemkrav</h3>
-        <dl>
-          <dt>System</dt><dd>Windows 10 eller 11, 64-bitars</dd>
-          <dt>Utrymme</dt><dd>Cirka 400 MB</dd>
-          <dt>Grafik</dt><dd>Det mesta som klarar WebGL</dd>
-          <dt>Styrning</dt><dd>Tangentbord och mus, eller handkontroll</dd>
-          <dt>Språk</dt><dd>Svenska och engelska</dd>
-        </dl>
-        <p class="version" id="ver"></p>
-      </div>
+      <dl class="specs">
+        <div><dt>System</dt><dd>Windows 10 eller 11, 64-bitars</dd></div>
+        <div><dt>Utrymme</dt><dd>Cirka 400 MB</dd></div>
+        <div><dt>Grafik</dt><dd>Det mesta som klarar WebGL</dd></div>
+        <div><dt>Styrning</dt><dd>Tangentbord och mus, eller handkontroll</dd></div>
+        <div><dt>Språk</dt><dd>Svenska och engelska</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="credits">
     <div class="wrap">
-      <h2>Vem gjorde vad</h2>
+      <p class="label">Vem gjorde vad</p>
       <div class="who">
         <div><span>Idén, världen och alla beslut</span><strong>Patrik och Walter</strong></div>
         <div><span>Koden, texterna, ljuden och pixlarna</span><strong>en AI som fick höra ”nej, mer kallt” väldigt många gånger</strong></div>
         <div><span>Musiken</span><strong>Patrik, med Suno</strong></div>
         <div><span>Inredningen</span><strong><a href="https://limezu.itch.io" rel="noopener">LimeZu</a></strong></div>
         <div><span>Kartan</span><strong>© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bidragsgivare</a></strong></div>
-        <div><span>Ljud och typsnitt</span><strong>CC0-material från Kenney och OpenGameArt</strong></div>
+        <div><span>Ljud och typsnitt</span><strong>CC0-material från Kenney och OpenGameArt, IBM Plex Sans (OFL)</strong></div>
       </div>
       <p class="last">Varje beslut fattat av människor.</p>
     </div>
@@ -114,7 +207,7 @@
 </main>
 
 <footer>
-  <img src="img/icon.png" alt="" width="40" height="40">
+  <img src="img/logo.png" alt="FROST" width="112" height="39">
   <p>© 2026 Pappa Patrik &amp; Walter Spelar · Staden i spelet är påhittad · Klä dig varmt.</p>
 </footer>
 
